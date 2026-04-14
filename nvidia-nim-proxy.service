@@ -1,0 +1,17 @@
+[Unit]
+Description=NVIDIA NIM OpenAI Proxy Service
+After=network.target
+
+[Service]
+Type=simple
+User=YOUR_USERNAME
+WorkingDirectory=/path/to/nvidia-nim-proxy
+Environment="NVIDIA_API_KEY=your-nvidia-api-key-here"
+Environment="NVIDIA_BASE_URL=https://integrate.api.nvidia.com/v1"
+Environment="DEFAULT_MODEL=meta/llama-3.1-405b-instruct"
+ExecStart=/usr/bin/python3 /path/to/nvidia-nim-proxy/nvidia-nim-proxy.py
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
